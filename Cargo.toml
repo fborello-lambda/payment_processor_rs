@@ -1,0 +1,15 @@
+[package]
+name = "payment_processor"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+actix-cors = "0.7.1"
+actix-web = "4.13.0"
+env_logger = "0.11.9"
+serde = { version = "1.0.228", features = ["derive"] }
+chrono = { version = "0.4.44", features = ["serde"] }
+serde_json = "1.0.149"
+regex = "1.12.3"
+tempfile = "3.26.0"
+rust_decimal = "1.40.0"

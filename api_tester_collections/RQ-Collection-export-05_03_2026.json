@@ -1,0 +1,454 @@
+{
+  "schema_version": "1.0.0",
+  "records": [
+    {
+      "name": "payment_processor",
+      "type": "collection",
+      "data": {
+        "variables": {},
+        "auth": {
+          "currentAuthType": "INHERIT",
+          "authConfigStore": {}
+        }
+      },
+      "deleted": false,
+      "collectionId": "",
+      "id": "035113b3-4daa-4910-b3fc-506e001f529c",
+      "description": ""
+    },
+    {
+      "data": {
+        "type": "http",
+        "request": {
+          "url": "http://localhost:8080/",
+          "method": "GET",
+          "headers": [],
+          "queryParams": [],
+          "body": "",
+          "contentType": "text/plain"
+        },
+        "response": null,
+        "scripts": {
+          "preRequest": "",
+          "postResponse": ""
+        },
+        "auth": {
+          "currentAuthType": "INHERIT",
+          "authConfigStore": {}
+        }
+      },
+      "type": "api",
+      "id": "2df19ed2-26e2-44c8-b924-253225b56459",
+      "name": "root",
+      "collectionId": "035113b3-4daa-4910-b3fc-506e001f529c",
+      "deleted": false,
+      "rank": "at",
+      "description": ""
+    },
+    {
+      "data": {
+        "type": "http",
+        "request": {
+          "url": "http://localhost:8080/api/get",
+          "method": "GET",
+          "headers": [],
+          "queryParams": [],
+          "body": "",
+          "contentType": "text/plain"
+        },
+        "response": null,
+        "scripts": {
+          "preRequest": "",
+          "postResponse": ""
+        },
+        "auth": {
+          "currentAuthType": "INHERIT",
+          "authConfigStore": {}
+        }
+      },
+      "type": "api",
+      "id": "98c4f6f1-0fd7-4e2f-a614-8b449d8ea306",
+      "name": "get_methods",
+      "collectionId": "035113b3-4daa-4910-b3fc-506e001f529c",
+      "deleted": false,
+      "rank": "av",
+      "description": ""
+    },
+    {
+      "data": {
+        "type": "http",
+        "request": {
+          "url": "http://localhost:8080/api/post",
+          "method": "GET",
+          "headers": [],
+          "queryParams": [],
+          "body": "",
+          "contentType": "text/plain"
+        },
+        "response": {
+          "body": "{\"API_VERSION\":\"v1\",\"methods\":[\"check\"]}",
+          "time": 29.5,
+          "headers": [
+            {
+              "key": "content-length",
+              "value": "40"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            },
+            {
+              "key": "access-control-expose-headers",
+              "value": "content-type"
+            },
+            {
+              "key": "access-control-allow-credentials",
+              "value": "true"
+            },
+            {
+              "key": "vary",
+              "value": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+            },
+            {
+              "key": "date",
+              "value": "Thu, 05 Mar 2026 15:03:44 GMT"
+            }
+          ],
+          "status": 200,
+          "statusText": "OK",
+          "redirectedUrl": ""
+        },
+        "scripts": {
+          "preRequest": "",
+          "postResponse": ""
+        },
+        "auth": {
+          "currentAuthType": "INHERIT",
+          "authConfigStore": {}
+        },
+        "testResults": []
+      },
+      "type": "api",
+      "id": "5bfabf20-de4e-4f2a-aa0d-df28533d3a72",
+      "name": "post_methods",
+      "collectionId": "035113b3-4daa-4910-b3fc-506e001f529c",
+      "deleted": false,
+      "rank": "aw",
+      "description": ""
+    },
+    {
+      "data": {
+        "type": "http",
+        "request": {
+          "url": "http://localhost:8080/api/post/new_client",
+          "method": "POST",
+          "headers": [],
+          "queryParams": [],
+          "body": "{\n  \"client_name\": \"testing\",\n  \"birth_date\": \"2001-01-01\",\n  \"document_number\": \"12345678\",\n  \"country\": \"Argentina\"\n}",
+          "contentType": "application/json"
+        },
+        "response": null,
+        "scripts": {
+          "preRequest": "",
+          "postResponse": ""
+        },
+        "auth": {
+          "currentAuthType": "INHERIT",
+          "authConfigStore": {}
+        }
+      },
+      "type": "api",
+      "id": "c2e11128-d08d-428e-8d39-1d1177944fda",
+      "name": "ok_post_new_client",
+      "collectionId": "035113b3-4daa-4910-b3fc-506e001f529c",
+      "deleted": false,
+      "rank": "ax",
+      "description": ""
+    },
+    {
+      "data": {
+        "type": "http",
+        "request": {
+          "url": "http://localhost:8080/api/post/new_credit_transaction",
+          "method": "POST",
+          "headers": [],
+          "queryParams": [],
+          "body": "{\n  \"client_id\": 1,\n  \"credit_amount\": 1000.49\n}",
+          "contentType": "application/json"
+        },
+        "response": {
+          "body": "{\"balance\":1000.49,\"client_id\":1,\"message\":\"[Credit] Transaction processed successfully for client 1\",\"prev_balance\":0.0}",
+          "time": 31.899999998509884,
+          "headers": [
+            {
+              "key": "content-length",
+              "value": "121"
+            },
+            {
+              "key": "access-control-expose-headers",
+              "value": "content-type, access-control-allow-origin"
+            },
+            {
+              "key": "access-control-allow-credentials",
+              "value": "true"
+            },
+            {
+              "key": "access-control-allow-origin",
+              "value": "chrome-extension://mdnleldcmiljblolnjhpnblkcekpdkpa"
+            },
+            {
+              "key": "vary",
+              "value": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            },
+            {
+              "key": "date",
+              "value": "Fri, 06 Mar 2026 02:03:26 GMT"
+            }
+          ],
+          "status": 200,
+          "statusText": "OK",
+          "redirectedUrl": ""
+        },
+        "scripts": {
+          "preRequest": "",
+          "postResponse": ""
+        },
+        "auth": {
+          "currentAuthType": "INHERIT",
+          "authConfigStore": {}
+        },
+        "testResults": []
+      },
+      "type": "api",
+      "name": "ok_post_new_credit_transaction",
+      "collectionId": "035113b3-4daa-4910-b3fc-506e001f529c",
+      "deleted": false,
+      "rank": "axV",
+      "description": "",
+      "id": "eb0b3aa7-c068-4470-b176-26699b62f61a"
+    },
+    {
+      "data": {
+        "type": "http",
+        "request": {
+          "url": "http://localhost:8080/api/post/new_debit_transaction",
+          "method": "POST",
+          "headers": [],
+          "queryParams": [],
+          "body": "{\n  \"client_id\": 1,\n  \"debit_amount\": 0.49\n}",
+          "contentType": "application/json"
+        },
+        "response": {
+          "body": "{\"balance\":1000.0,\"client_id\":1,\"message\":\"[Debit] Transaction processed successfully for client 1\",\"prev_balance\":1000.49}",
+          "time": 31.80000000447035,
+          "headers": [
+            {
+              "key": "content-length",
+              "value": "123"
+            },
+            {
+              "key": "access-control-allow-credentials",
+              "value": "true"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            },
+            {
+              "key": "vary",
+              "value": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+            },
+            {
+              "key": "access-control-allow-origin",
+              "value": "chrome-extension://mdnleldcmiljblolnjhpnblkcekpdkpa"
+            },
+            {
+              "key": "access-control-expose-headers",
+              "value": "content-type, access-control-allow-origin"
+            },
+            {
+              "key": "date",
+              "value": "Fri, 06 Mar 2026 02:03:52 GMT"
+            }
+          ],
+          "status": 200,
+          "statusText": "OK",
+          "redirectedUrl": ""
+        },
+        "scripts": {
+          "preRequest": "",
+          "postResponse": ""
+        },
+        "auth": {
+          "currentAuthType": "INHERIT",
+          "authConfigStore": {}
+        },
+        "testResults": []
+      },
+      "type": "api",
+      "name": "ok_post_new_debit_transaction",
+      "collectionId": "035113b3-4daa-4910-b3fc-506e001f529c",
+      "deleted": false,
+      "rank": "axl",
+      "description": "",
+      "id": "a520942f-6d53-4fcb-8fae-7360269b233d"
+    },
+    {
+      "data": {
+        "type": "http",
+        "request": {
+          "url": "http://localhost:8080/api/get/client_balance/1",
+          "method": "GET",
+          "headers": [],
+          "queryParams": [],
+          "body": "",
+          "contentType": "text/plain"
+        },
+        "response": null,
+        "scripts": {
+          "preRequest": "",
+          "postResponse": ""
+        },
+        "auth": {
+          "currentAuthType": "INHERIT",
+          "authConfigStore": {}
+        }
+      },
+      "type": "api",
+      "name": "get_client_balance",
+      "collectionId": "035113b3-4daa-4910-b3fc-506e001f529c",
+      "deleted": false,
+      "rank": "axt",
+      "description": "",
+      "id": "84d46d5b-e0ad-4bfd-868c-adc68ab58f61"
+    },
+    {
+      "data": {
+        "type": "http",
+        "request": {
+          "url": "http://localhost:8080/api/post/new_client",
+          "method": "POST",
+          "headers": [],
+          "queryParams": [],
+          "body": "{\n  \"client_name\": \"testing\",\n  \"birth_date\": \"2001-01-01\",\n  \"document_number\": \"12345678\"\n}",
+          "contentType": "application/json"
+        },
+        "response": null,
+        "scripts": {
+          "preRequest": "",
+          "postResponse": ""
+        },
+        "auth": {
+          "currentAuthType": "INHERIT",
+          "authConfigStore": {}
+        }
+      },
+      "type": "api",
+      "name": "err_post_new_client",
+      "collectionId": "035113b3-4daa-4910-b3fc-506e001f529c",
+      "deleted": false,
+      "rank": "ay",
+      "description": "",
+      "id": "9d0c90b0-8e22-46be-98c1-6e407dc1c26e"
+    },
+    {
+      "data": {
+        "type": "http",
+        "request": {
+          "url": "http://localhost:8080/api/post/new_client",
+          "method": "POST",
+          "headers": [],
+          "queryParams": [],
+          "body": "{\n  \"client_name\": \"testing\",\n  \"birth_date\": \"2001-01-01\",\n  \"document_number\": \"12345678\",\n  \"country\": \"Argentina\"\n}",
+          "contentType": "application/json"
+        },
+        "response": null,
+        "scripts": {
+          "preRequest": "",
+          "postResponse": ""
+        },
+        "auth": {
+          "currentAuthType": "INHERIT",
+          "authConfigStore": {}
+        }
+      },
+      "type": "api",
+      "name": "err_post_new_client_same_id",
+      "collectionId": "035113b3-4daa-4910-b3fc-506e001f529c",
+      "deleted": false,
+      "rank": "az",
+      "description": "",
+      "id": "46850207-8507-4f30-9dda-3bc4e1a60864"
+    },
+    {
+      "data": {
+        "type": "http",
+        "request": {
+          "url": "http://localhost:8080/api/post/store_balances",
+          "method": "POST",
+          "headers": [],
+          "queryParams": [],
+          "body": "{}",
+          "contentType": "application/json"
+        },
+        "response": {
+          "body": "Content type error",
+          "time": 54.399999998509884,
+          "headers": [
+            {
+              "key": "content-length",
+              "value": "18"
+            },
+            {
+              "key": "vary",
+              "value": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+            },
+            {
+              "key": "content-type",
+              "value": "text/plain; charset=utf-8"
+            },
+            {
+              "key": "access-control-allow-credentials",
+              "value": "true"
+            },
+            {
+              "key": "access-control-expose-headers",
+              "value": "content-type, access-control-allow-origin"
+            },
+            {
+              "key": "access-control-allow-origin",
+              "value": "chrome-extension://mdnleldcmiljblolnjhpnblkcekpdkpa"
+            },
+            {
+              "key": "date",
+              "value": "Fri, 06 Mar 2026 02:12:39 GMT"
+            }
+          ],
+          "status": 400,
+          "statusText": "Bad Request",
+          "redirectedUrl": ""
+        },
+        "scripts": {
+          "preRequest": "",
+          "postResponse": ""
+        },
+        "auth": {
+          "currentAuthType": "INHERIT",
+          "authConfigStore": {}
+        },
+        "testResults": []
+      },
+      "type": "api",
+      "name": "ok_post_store_balances",
+      "collectionId": "035113b3-4daa-4910-b3fc-506e001f529c",
+      "deleted": false,
+      "rank": "b00",
+      "description": "",
+      "id": "fff7a589-8ae1-4264-a175-90cb5ddeba1f"
+    }
+  ]
+}

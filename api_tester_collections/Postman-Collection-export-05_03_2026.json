@@ -1,0 +1,278 @@
+{
+  "info": {
+    "_postman_id": "83a6420c-b24b-4d19-be04-41e2d01ff8e3",
+    "name": "payment_processor",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "id": "b9705f13-06cf-412a-9174-8589bc6a9c77",
+      "name": "root",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/",
+          "host": [
+            "localhost"
+          ],
+          "path": [],
+          "protocol": "http"
+        }
+      },
+      "response": [],
+      "event": []
+    },
+    {
+      "id": "a32398e6-5297-4cf5-868b-7cb708894b59",
+      "name": "get_methods",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/get",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "get"
+          ],
+          "protocol": "http"
+        }
+      },
+      "response": [],
+      "event": []
+    },
+    {
+      "id": "d0bd996b-6c3b-4562-9a8a-9b2f10521d94",
+      "name": "post_methods",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/post",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "post"
+          ],
+          "protocol": "http"
+        }
+      },
+      "response": [],
+      "event": []
+    },
+    {
+      "id": "18f9e873-54cd-457f-bdbf-e56c15a78da1",
+      "name": "ok_post_new_client",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client_name\": \"testing\",\n  \"birth_date\": \"2001-01-01\",\n  \"document_number\": \"12345678\",\n  \"country\": \"Argentina\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/post/new_client",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "post",
+            "new_client"
+          ],
+          "protocol": "http"
+        }
+      },
+      "response": [],
+      "event": []
+    },
+    {
+      "id": "1f880fa1-9e56-4dce-af30-241d1ee486af",
+      "name": "ok_post_new_credit_transaction",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client_id\": 1,\n  \"credit_amount\": 1000.49\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/post/new_credit_transaction",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "post",
+            "new_credit_transaction"
+          ],
+          "protocol": "http"
+        }
+      },
+      "response": [],
+      "event": []
+    },
+    {
+      "id": "83e188bf-17b3-4e0b-ba18-0c81fb84e8c6",
+      "name": "ok_post_new_debit_transaction",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client_id\": 1,\n  \"debit_amount\": 0.49\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/post/new_debit_transaction",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "post",
+            "new_debit_transaction"
+          ],
+          "protocol": "http"
+        }
+      },
+      "response": [],
+      "event": []
+    },
+    {
+      "id": "18b38813-3a42-41c2-ad13-6622516d43a8",
+      "name": "get_client_balance",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/get/client_balance/1",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "get",
+            "client_balance",
+            "1"
+          ],
+          "protocol": "http"
+        }
+      },
+      "response": [],
+      "event": []
+    },
+    {
+      "id": "e7851ffa-ae2b-4b41-a30a-030c10ae59e5",
+      "name": "err_post_new_client",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client_name\": \"testing\",\n  \"birth_date\": \"2001-01-01\",\n  \"document_number\": \"12345678\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/post/new_client",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "post",
+            "new_client"
+          ],
+          "protocol": "http"
+        }
+      },
+      "response": [],
+      "event": []
+    },
+    {
+      "id": "21d75ea4-88fb-4cb4-8cd6-c7af2670b7f6",
+      "name": "err_post_new_client_same_id",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client_name\": \"testing\",\n  \"birth_date\": \"2001-01-01\",\n  \"document_number\": \"12345678\",\n  \"country\": \"Argentina\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/post/new_client",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "post",
+            "new_client"
+          ],
+          "protocol": "http"
+        }
+      },
+      "response": [],
+      "event": []
+    },
+    {
+      "id": "0477df4d-55e9-4f43-b67d-4ea9ce60d36a",
+      "name": "ok_post_store_balances",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/post/store_balances",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "post",
+            "store_balances"
+          ],
+          "protocol": "http"
+        }
+      },
+      "response": [],
+      "event": []
+    }
+  ]
+}

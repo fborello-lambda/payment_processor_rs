@@ -1,0 +1,46 @@
+name: Build Rust Project
+
+on:
+  # Trigger this workflow when a tag is pushed in the format `v1.2.3`.
+  push:
+    tags:
+      # Pattern syntax: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#filter-pattern-cheat-sheet
+      - "v[0-9]+.[0-9]+.[0-9]+*"
+  # Trigger this workflow manually via workflow dispatch.
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version number in the format `v1.2.3`'
+        required: true
+        type: string
+
+env:
+  CARGO_TERM_COLOR: always
+  ARTIFACT_NAME: payment_processor
+
+jobs:
+  build-and-upload:
+    name: Build and upload
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4.1.7
+      - name: Use the rust-toolchain
+        uses: actions-rust-lang/setup-rust-toolchain@v1
+      - run: echo "WORKING_DIR=$(basename $(pwd))" >> $GITHUB_ENV
+      - name: Install Dependencies
+        if: matrix.os == 'ubuntu-latest'
+        run: sudo apt-get install g++ pkg-config libx11-dev libasound2-dev libudev-dev libxkbcommon-x11-0
+      - name: Build
+        shell: bash
+        run: |
+          cargo build --release
+          echo "${{ env.ARTIFACT_NAME }}"
+          mv "target/release/${{ env.ARTIFACT_NAME }}" "${{ matrix.os }}.bin"
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ matrix.os }}.bin
